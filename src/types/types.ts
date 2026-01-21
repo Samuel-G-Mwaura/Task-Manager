@@ -1,10 +1,10 @@
 export type StatusId = "open" | "in_progress" | "closed"
-export type PriortyStatus = "high" | "normal" | "low"
+export type PriorityStatus = "high" | "normal" | "low"
 
 export interface Task {
    id:  string
    object: "task"
-   task_priority: PriortyStatus
+   task_priority: PriorityStatus
    status_id: StatusId
    subject: string
    description: string
