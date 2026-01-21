@@ -7,11 +7,12 @@ A modern task management application built with Next.js, React, and TypeScript. 
 The application is in its early development phase with the following implemented features:
 
 ### Features
-- **Task Listing**: Displays a paginated list of tasks fetched from the API
-- **Task Details**: Shows task subject, description, status (open/in_progress/closed), and priority (high/normal/low)
+- **Task Listing**: Displays a paginated list of tasks fetched from the API in a responsive grid layout (1 column on mobile, 2 columns on tablet and desktop)
+- **Task Details**: Shows task subject, description, status (open/in_progress/closed), and priority (high/normal/low) with color-coded badges
 - **Loading States**: Basic loading indicator while fetching data
 - **Error Handling**: Displays error messages if API requests fail
 - **Pagination Support**: Supports page-based navigation for task lists
+- **Responsive Design**: Mobile-first approach with adaptive layouts for different screen sizes
 
 ### Technical Implementation
 - **Frontend Framework**: Next.js 16 with App Router
