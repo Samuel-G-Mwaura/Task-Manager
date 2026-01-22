@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CreateTaskForm from "@/components/CreateTaskForm";
+import TaskForm from "@/components/form";
 
 /*
 1. navigation to filter between different status
@@ -30,7 +30,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      {showCreateForm && <CreateTaskForm onClose={() => setShowCreateForm(false)} />}
+      {showCreateForm && <TaskForm onClose={() => setShowCreateForm(false)} />}
     </>
   );
 }

@@ -5,10 +5,15 @@ import TaskItem from "./TaskItem";
 import { ListTodoIcon } from "lucide-react";
 import { Pagination } from "./pagination/Pagination";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Task } from "@/types/types";
+import TaskForm from "./form";
 
 export default function TasksClient({ page }: { page: number }) {
   const { data, isLoading, error } = useTasks(page);
   const router = useRouter()
+  const [openForm, setOpenForm] = useState(false) 
+  const [editing, setEditing] = useState<Partial<Task> | undefined>()
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
@@ -20,6 +25,16 @@ export default function TasksClient({ page }: { page: number }) {
     router.push(`/?page=${newPage}`)
   }
 
+
+  const handleEdit = (task: Task) => {
+    setEditing(task)
+    setOpenForm(true)
+  }
+
+  const handleCloseForm = () => {
+    setEditing(undefined)
+    setOpenForm(false)
+  }
 
   if (tasks.length === 0) {
     return (
@@ -33,7 +48,12 @@ export default function TasksClient({ page }: { page: number }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {tasks.map(t => <TaskItem key={t.id} task={t} />)}
+        {tasks.map((task) => (
+        <TaskItem key={task.id} task={task} onEdit={handleEdit} />
+          ))}
+          {openForm && (
+            <TaskForm onClose={handleCloseForm} task={editing} />
+          )}
       </div>
 
      <div className="">

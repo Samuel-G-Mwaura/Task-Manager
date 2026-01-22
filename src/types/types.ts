@@ -18,3 +18,12 @@ export interface PaginatedTasks {
   per_page: number
   total: number
 }
+
+
+export interface SendRequest {
+  method: string
+  url: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  data?: any
+
+}

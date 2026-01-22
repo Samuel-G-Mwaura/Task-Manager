@@ -8,16 +8,19 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { StatusBadge } from "./status/GetOptions";
-import { Calendar } from "lucide-react";
+import { Calendar, Edit2, Trash2 } from "lucide-react";
+import { Button } from "./ui/button";
 
-export default function TaskItem({ task}: { task: Task}) {
+export default function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: Task) => void }) {
     const { status_id, task_priority, description, due_date, subject } = task
+
+    
     return (
         <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
                 <CardTitle>{subject}</CardTitle>
                 <CardAction>
-                {/* <div className="flex gap-2">
+                <div className="flex gap-2">
                     <Button
                     onClick={() => onEdit(task)}
                     size="icon"
@@ -27,14 +30,14 @@ export default function TaskItem({ task}: { task: Task}) {
                     <Edit2 className="w-4 h-4" />
                     </Button>
                     <Button
-                    onClick={() => onDelete(task)}
+                    // onClick={}
                     size="icon"
                     variant="ghost"
                     className="h-8 w-8 text-destructive hover:text-destructive"
                     >
                     <Trash2 className="w-4 h-4" />
                     </Button>
-                </div> */}
+                </div>
                 </CardAction>
                 
             </CardHeader>

@@ -1,13 +1,28 @@
-import { PaginatedTasks, Task } from "@/types/types"
+import { PaginatedTasks, SendRequest, Task } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const baseUrl = 'https://task.quatrixglobal.com'
+const QUERY_KEY = "tasks"
+
+export async function sendRequest({ method, url, data}: SendRequest)  {
+    const headers = {'Content-Type': 'application/json', }
+
+    const res = await fetch(url, {
+        method: method,
+        headers: headers,
+        body: data ? JSON.stringify(data) : undefined
+        },
+    )
+
+    return res
+}
+
+
 
 
 export const fetchData = async ( page: number): Promise<PaginatedTasks> => {
 
-    const res = await fetch(`${baseUrl}/tasks?page=${page}`);
-
+    const res = await sendRequest({ method: "GET", url: `${baseUrl}/tasks?page=${page}`})
     if(!res.ok) {
         throw new Error('Failed to fetch tasks')
     }
@@ -17,39 +32,48 @@ export const fetchData = async ( page: number): Promise<PaginatedTasks> => {
 
 export const useTasks = (page: number) => {
     return useQuery({
-        queryKey: ["tasks", { page }],
+        queryKey: [QUERY_KEY, { page }],
         queryFn: () => fetchData(page),
         refetchOnMount: false,
         refetchOnWindowFocus: false,
     })
 }
 
-export const useCreateTask = () => {
-    const queryClient = useQueryClient();
+export function useTaskMutation() {
+    const qc = useQueryClient()
+    const invalidate = () => qc.invalidateQueries({ queryKey: [QUERY_KEY] });
 
-    return useMutation({
+    const createTask = useMutation({
         mutationFn: async (newTask: Partial<Task>) => {
-            const res = await fetch(`${baseUrl}/tasks`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(newTask),
-            });
+            const res = await sendRequest({ method: 'POST', url: `${baseUrl}/tasks`, data: newTask })
 
             if (!res.ok) {
                 throw new Error('Failed to create task');
             }
 
-            return res.json() as Promise<Task>;
+            const data = await res.json();
+            return data as Task;
         },
-        onSuccess: () => {
-            // Invalidate and refetch tasks queries
-            queryClient.invalidateQueries({ queryKey: ['tasks'] });
-        },
+        onSuccess: invalidate
     });
-};
 
-export function useTaskMutation() {
-    
+    const updateTask = useMutation({
+        mutationFn: async ({ id, updates }: { id: string; updates: Partial<Task> }) => {
+            const res = await sendRequest({ method: 'PATCH', url: `${baseUrl}/tasks/${id}`, data: updates });
+            if (!res.ok) throw new Error('Failed to update task try again later');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    const deleteTask = useMutation({
+        mutationFn: async (id: string) => {
+            const res = await sendRequest({ method: 'DELETE', url: `${baseUrl}/tasks/${id}` });
+            if (!res.ok) throw new Error('Failed to delete task');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    return { createTask, updateTask, deleteTask };
 }
