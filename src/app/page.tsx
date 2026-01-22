@@ -1,5 +1,7 @@
 import TasksServer from "./tasks-server";
 
-export default function Page() {
-  return <TasksServer page={1} />;
+export default async function Page({ searchParams}: { searchParams: Promise<{ page?: string}>}) {
+  const param =  await searchParams
+  const page = parseInt(param.page || '1', 10)
+  return <TasksServer page={page} />;
 }

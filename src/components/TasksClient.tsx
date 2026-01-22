@@ -2,19 +2,30 @@
 
 import { useTasks } from "@/lib/hooks/tasks";
 import TaskItem from "./TaskItem";
+import { ListTodoIcon } from "lucide-react";
+import { Pagination } from "./pagination/Pagination";
+import { useRouter } from "next/navigation";
 
 export default function TasksClient({ page }: { page: number }) {
   const { data, isLoading, error } = useTasks(page);
+  const router = useRouter()
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
 
   const tasks = data?.data ?? []
+  const perPage = 10
+
+  const handlePageChange = (newPage: number) => {
+    router.push(`/?page=${newPage}`)
+  }
+
 
   if (tasks.length === 0) {
     return (
-      <div className="flex items-center justify-center min-h-100">
-        <p className="text-gray-500 text-lg">No tasks found</p>
+      <div className="flex flex-col items-center justify-center min-h-100 text-gray-500 text-lg">
+        <ListTodoIcon className="w-12 h-12 mb-2"/>
+        <p>No tasks found</p>
       </div>
     );
   }
@@ -24,6 +35,15 @@ export default function TasksClient({ page }: { page: number }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {tasks.map(t => <TaskItem key={t.id} task={t} />)}
       </div>
+
+     <div className="">
+       <Pagination 
+          page={data?.page ?? page} 
+          per_page={data?.per_page ?? perPage} 
+          total={data?.total ?? 0}
+          onPageChange={handlePageChange}
+      />
+     </div>
     </div>
   );
 }
