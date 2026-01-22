@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import TaskForm from "@/components/form";
+import { Button } from "./ui/button";
+import { LayoutListIcon } from "lucide-react";
 
 /*
 1. navigation to filter between different status
@@ -20,12 +22,12 @@ export default function Header() {
               <span>Open</span>
               <span>In-Progress</span>
               <span>Closed</span>
-              <button
+              <Button
                 onClick={() => setShowCreateForm(true)}
-                className="px-4 py-2 bg-amber-600 text-white rounded-md"
+                className="px-4 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-500"
               >
-                Create
-              </button>
+                <LayoutListIcon />Create
+              </Button>
             </nav>
           </div>
         </div>

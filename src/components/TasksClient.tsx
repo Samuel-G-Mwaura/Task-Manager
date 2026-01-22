@@ -35,7 +35,6 @@ export default function TasksClient({ page }: { page: number }) {
     setEditing(undefined)
     setOpenForm(false)
   }
-
   if (tasks.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-100 text-gray-500 text-lg">
@@ -49,7 +48,7 @@ export default function TasksClient({ page }: { page: number }) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} onEdit={handleEdit} />
+        <TaskItem key={task.id} task={task} onEdit={handleEdit}/>
           ))}
           {openForm && (
             <TaskForm onClose={handleCloseForm} task={editing} />

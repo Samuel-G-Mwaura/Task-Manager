@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useTaskMutation } from "@/lib/hooks/tasks";
 import { PriorityStatus, Task } from "@/types/types";
 import { Button } from "../ui/button";
+import { toast } from "sonner";
 
-interface TaskFormProps {
+export interface TaskFormProps {
   onClose: () => void;
   task?: Partial<Task>
 }
@@ -15,7 +16,6 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
     const [priority, setPriority] = useState<PriorityStatus>(task?.task_priority || "normal");
     const [info, setInfo] = useState(task?.description || "");
     const [dueDate, setDueDate] = useState(task?.due_date || "");
-
     
     const {createTask, updateTask} = useTaskMutation();
 
@@ -39,24 +39,33 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
                 },
                 {
                     onSuccess: () => {
+                        toast.success("You have updated task successfully")
                         onClose();
                         setTitle("");
                         setPriority("normal");
                         setInfo("");
                         setDueDate("");
-                }}
+                },
+                onError: (error) => {
+                    toast.error(`Failed to update task ${error.message}`)
+                }
+            }
             )
-        } 
-
-        createTask.mutate(taskData, {
-        onSuccess: () => {
-          onClose();
-          setTitle("");
-          setPriority("normal");
-          setInfo("");
-          setDueDate("");
-        },
-    })
+        } else {
+            createTask.mutate(taskData, {
+                onSuccess: () => {
+                    toast.success("You have created task successfully")
+                    onClose();
+                    setTitle("");
+                    setPriority("normal");
+                    setInfo("");
+                    setDueDate("");
+                    },
+                    onError: (error) => {
+                        toast.error(`Failed to create task ${error.message}`)
+                    }
+                })
+        }        
   };
 
   return (
@@ -108,14 +117,14 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
           <div className="flex justify-end space-x-2">
             <Button
               onClick={onClose}
-              className="px-4 py-2 bg-red-600 rounded-md"
+              className="px-4 py-2 bg-red-600 rounded-md hover:bg-red-400"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={createTask.isPending || updateTask.isPending}
-              className="px-4 py-2 bg-green-700 text-white rounded-md disabled:opacity-50"
+              className="px-4 py-2 bg-green-600 text-white rounded-md disabled:opacity-50 hover:bg-green-400"
             >
               {(createTask.isPending || updateTask.isPending)
                 ? (task?.id ? "Updating..." : "Creating...")
