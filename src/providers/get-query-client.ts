@@ -1,4 +1,4 @@
-import { dehydrate, hydrate, isServer, QueryClient,  } from "@tanstack/react-query";
+import { dehydrate, isServer, QueryClient,  } from "@tanstack/react-query";
 
 function makeQueryClient() {
     return new QueryClient({
@@ -22,4 +22,4 @@ export function getQueryClient() {
 
 }
 
-export { dehydrate, hydrate };
+export { dehydrate };

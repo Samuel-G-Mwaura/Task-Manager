@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Task } from "@/types/types";
 import TaskForm from "./form";
+import { Button } from "./ui/button";
 
 export default function TasksClient({ page }: { page: number }) {
   const { data, isLoading, error } = useTasks(page);
@@ -15,8 +16,27 @@ export default function TasksClient({ page }: { page: number }) {
   const [openForm, setOpenForm] = useState(false) 
   const [editing, setEditing] = useState<Partial<Task> | undefined>()
 
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (isLoading) return (
+    <div className="flex flex-col items-center justify-center min-h-100 text-gray-500 text-lg">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
+      <p>Loading tasks...</p>
+    </div>
+  );
+
+  if (error) return (
+    <div className="flex flex-col items-center justify-center min-h-100 text-red-500 text-lg">
+      <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
+        <p className="font-bold">Error</p>
+        <p>{error.message}</p>
+      </div>
+      <Button
+        onClick={() => window.location.reload()}
+        className="mt-4 bg-blue-500 hover:bg-blue-600 text-white"
+      >
+        Retry
+      </Button>
+    </div>
+  );
 
   const tasks = data?.data ?? []
   const perPage = 10

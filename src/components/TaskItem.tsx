@@ -1,4 +1,4 @@
-import { Task } from "@/types/types";
+import { Task, StatusId } from "@/types/types";
 import {
   Card,
   CardAction,
@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { StatusBadge } from "./status/GetOptions";
+import { StatusActions } from "./status/StatusActions";
 import { Calendar, Edit2, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { useTaskMutation } from "@/lib/hooks/tasks";
@@ -16,7 +17,8 @@ import { useState } from "react";
 import { Confirmation } from "./confirmation/Dialog";
 
 export default function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: Task) => void }) {
-    const { status_id, task_priority, description, due_date, subject } = task
+    const [currentStatus, setCurrentStatus] = useState<StatusId>(task.status_id);
+    const { status_id, task_priority, description, due_date, subject, id } = task
     const { deleteTask } =  useTaskMutation()
     const [confirmDialog, setConfirmDialog] = useState(false)
 
@@ -32,6 +34,7 @@ export default function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: 
         )
     }
 
+    console.log(``)
     return (
         <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
@@ -77,7 +80,12 @@ export default function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: 
             </CardContent>
 
             <CardFooter className="border-t">
-                {/* {renderStatusActions()} */}
+                <StatusActions
+                    taskId={id}
+                    taskSubject={subject}
+                    currentStatus={currentStatus}
+                    onStatusChange={setCurrentStatus}
+                />
             </CardFooter>
             </Card>
   );

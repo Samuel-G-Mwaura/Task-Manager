@@ -4,17 +4,28 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 const baseUrl = 'https://task.quatrixglobal.com'
 const QUERY_KEY = "tasks"
 
-export async function sendRequest({ method, url, data}: SendRequest)  {
+async function sendRequest({ method, url, data}: SendRequest)  {
     const headers = {'Content-Type': 'application/json', }
 
-    const res = await fetch(url, {
-        method: method,
-        headers: headers,
-        body: data ? JSON.stringify(data) : undefined
-        },
-    )
+    try {
+        const res = await fetch(url, {
+            method: method,
+            headers: headers,
+            body: data ? JSON.stringify(data) : undefined
+        });
 
-    return res
+        if (!res.ok) {
+            const errorData = await res.json().catch(() => ({}));
+            throw new Error(errorData.message || `HTTP error! status: ${res.status}`);
+        }
+
+        return res;
+    } catch (error) {
+        if (error instanceof Error) {
+            throw new Error(`Network error: ${error.message}`);
+        }
+        throw new Error('Unknown network error occurred');
+    }
 }
 
 
@@ -75,5 +86,41 @@ export function useTaskMutation() {
         onSuccess: invalidate,
     });
 
-    return { createTask, updateTask, deleteTask };
+    const startProgress = useMutation({
+        mutationFn: async (id: string) => {
+            const res = await sendRequest({ method: 'POST', url: `${baseUrl}/tasks/${id}/start_progress` });
+            if (!res.ok) throw new Error('Failed to start task progress');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    const stopProgress = useMutation({
+        mutationFn: async (id: string) => {
+            const res = await sendRequest({ method: 'POST', url: `${baseUrl}/tasks/${id}/stop_progress` });
+            if (!res.ok) throw new Error('Failed to stop task progress');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    const closeTask = useMutation({
+        mutationFn: async (id: string) => {
+            const res = await sendRequest({ method: 'POST', url: `${baseUrl}/tasks/${id}/close` });
+            if (!res.ok) throw new Error('Failed to close task');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    const reopenTask = useMutation({
+        mutationFn: async (id: string) => {
+            const res = await sendRequest({ method: 'POST', url: `${baseUrl}/tasks/${id}/reopen` });
+            if (!res.ok) throw new Error('Failed to reopen task');
+            return res.json();
+        },
+        onSuccess: invalidate,
+    });
+
+    return { createTask, updateTask, deleteTask, startProgress, stopProgress, closeTask, reopenTask };
 }

@@ -5,8 +5,7 @@ import { useTaskMutation } from "@/lib/hooks/tasks";
 import { PriorityStatus, Task } from "@/types/types";
 import { Button } from "../ui/button";
 import { toast } from "sonner";
-
-export interface TaskFormProps {
+ interface TaskFormProps {
   onClose: () => void;
   task?: Partial<Task>
 }
@@ -39,7 +38,7 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
                 },
                 {
                     onSuccess: () => {
-                        toast.success("You have updated task successfully")
+                        toast.success(`You have updated task ${title} successfully`)
                         onClose();
                         setTitle("");
                         setPriority("normal");
@@ -54,7 +53,7 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
         } else {
             createTask.mutate(taskData, {
                 onSuccess: () => {
-                    toast.success("You have created task successfully")
+                    toast.success(`You have created task ${title} successfully`)
                     onClose();
                     setTitle("");
                     setPriority("normal");
@@ -109,7 +108,7 @@ export default function TaskForm({ onClose, task }: TaskFormProps) {
             <label className="block text-sm font-medium mb-1">Due Date (Optional)</label>
             <input
               type="date"
-              value={dueDate}
+              value={ dueDate }
               onChange={(e) => setDueDate(e.target.value)}
               className="w-full px-3 py-2 border rounded-md"
             />

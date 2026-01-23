@@ -19,7 +19,7 @@ export function Pagination({ page, per_page, total, onPageChange }: Props) {
             <button
                 onClick={() => onChange(page - 1)}
                 disabled={page === 1}
-                className="px-3 py-1 rounded border disabled:opacity-50 focus:bg-stone-500"
+                className="px-3 py-1 rounded border disabled:opacity-50"
             >
                 Prev
             </button>
@@ -31,7 +31,7 @@ export function Pagination({ page, per_page, total, onPageChange }: Props) {
             <button
                 onClick={() => onChange(page + 1)}
                 disabled={page >= totalPages}
-                className="px-3 py-1 rounded border disabled:opacity-50 active:bg-stone-500"
+                className="px-3 py-1 rounded border disabled:opacity-50"
             >
                 Next
             </button>
