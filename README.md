@@ -12,6 +12,7 @@ The application has evolved from early development to a functional task manageme
 - **Task Creation**: Create new tasks with subject, description, priority, and optional due date
 - **Task Editing**: Update existing task details including subject, description, priority, and due date
 - **Task Deletion**: Remove tasks with confirmation dialog to prevent accidental deletion
+- **Status Management**: Full task lifecycle management with start/stop progress, close, and reopen functionality
 - **Loading States**: Basic loading indicator while fetching data
 - **Error Handling**: Displays error messages if API requests fail
 - **Pagination Support**: Supports page-based navigation for task lists
@@ -76,11 +77,38 @@ The application now supports full CRUD (Create, Read, Update, Delete) operations
 - **Confirmation**: Requires user confirmation before deletion
 - **Success Notification**: "You have deleted task successfully"
 
-### Future Enhancements
-- Advanced filtering and sorting
-- Real-time updates
-- Improved UI/UX with better components
-- Task categories and tags
-- Enhanced due date management with reminders
+#### Status Management
 
-This application now provides a comprehensive task management system with full CRUD operations, offering users the ability to create, read, update, and delete tasks with a clean and responsive user interface.
+The application provides comprehensive task status management with the following operations:
+
+##### Start Progress
+- **Endpoint**: `POST /tasks/{id}/start_progress`
+- **Functionality**: Transitions a task from "open" to "in_progress" status
+- **UI**: Available as "Start Progress" button on open tasks
+- **Success Notification**: "Task [subject] progress started"
+- **Status Change**: Updates task status to "in_progress"
+
+##### Stop Progress
+- **Endpoint**: `POST /tasks/{id}/stop_progress`
+- **Functionality**: Transitions a task from "in_progress" back to "open" status
+- **UI**: Available as "Stop Progress" button on in_progress tasks
+- **Success Notification**: "Task [subject] progress stopped"
+- **Status Change**: Updates task status to "open"
+
+##### Close Task
+- **Endpoint**: `POST /tasks/{id}/close`
+- **Functionality**: Marks a task as completed by setting status to "closed"
+- **UI**: Available as "Close" button on all non-closed tasks
+- **Success Notification**: "Task [subject] closed"
+- **Status Change**: Updates task status to "closed"
+- **Visibility**: Button becomes invisible when task is already closed
+
+##### Reopen Task
+- **Endpoint**: `POST /tasks/{id}/reopen`
+- **Functionality**: Reopens a closed task by setting status back to "open"
+- **UI**: Available as "Reopen" button on closed tasks
+- **Success Notification**: "Task [subject] reopened"
+- **Status Change**: Updates task status to "open"
+
+
+This application now provides a comprehensive task management system with full CRUD operations and advanced status management, offering users the ability to create, read, update, and delete tasks, as well as manage task lifecycle through start/stop progress, close, and reopen operations with a clean and responsive user interface.
