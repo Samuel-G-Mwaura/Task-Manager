@@ -37,7 +37,7 @@ The application has evolved from early development to a functional task manageme
 - **Data Management**: @tanstack/react-query
 - **Styling**: Tailwind CSS, class-variance-authority, clsx, tailwind-merge
 - **Icons**: lucide-react
-- **Development**: TypeScript, ESLint, PostCSS
+- **Development**: TypeScript, ESLint
 
 ### Setup and Installation
 1. Install dependencies:
