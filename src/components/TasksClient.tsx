@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Task } from "@/types/types";
 import TaskForm from "./form";
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 export default function TasksClient({ page }: { page: number }) {
   const { data, isLoading, error } = useTasks(page);
@@ -60,6 +61,15 @@ export default function TasksClient({ page }: { page: number }) {
       <div className="flex flex-col items-center justify-center min-h-100 text-gray-500 text-lg">
         <ListTodoIcon className="w-12 h-12 mb-2"/>
         <p>No tasks found</p>
+        <Button
+        asChild
+        // variant={"outline"}
+        className="bg-blue-500 text-white cursor-pointer hover:bg-blue-400 mt-2"
+        >
+          <Link href="/">
+            Return to Home
+          </Link>
+        </Button>
       </div>
     );
   }
